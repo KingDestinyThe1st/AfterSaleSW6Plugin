@@ -4,7 +4,7 @@ namespace AfterSaleSW6Plugin\Subscriber;
 
 use AfterSaleSW6Plugin\Core\Checkout\Cart\AfterSaleCartProcessor;
 use AfterSaleSW6Plugin\Core\Checkout\Cart\Extension\AfterSaleCartExtension;
-use AfterSaleSW6Plugin\Core\Checkout\Cart\service\AfterSaleDiscountService;
+use AfterSaleSW6Plugin\Core\Checkout\Cart\Service\AfterSaleDiscountService;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Checkout\Cart\AbstractCartPersister;
 use Shopware\Core\Checkout\Cart\Cart;

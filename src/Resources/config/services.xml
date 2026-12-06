@@ -45,7 +45,7 @@
 
         <service id="AfterSaleSW6Plugin\Subscriber\PromotionSubscriber">
             <tag name="kernel.event_subscriber"/>
-            <argument type="service" id="AfterSaleSW6Plugin\Core\Checkout\Cart\service\AfterSaleDiscountService"/>
+            <argument type="service" id="AfterSaleSW6Plugin\Core\Checkout\Cart\Service\AfterSaleDiscountService"/>
             <argument type="service" id="Psr\Log\LoggerInterface"/>
             <argument type="service" id="Shopware\Core\Checkout\Cart\CartPersister"/>
             <argument type="service" id="translator"/>
