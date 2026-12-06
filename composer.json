@@ -1,0 +1,34 @@
+{
+  "name": "after-sale/sw6-plugin",
+  "description": "The After Sale SW6 plugin leverages the moment of purchase to immediately drive repeat sales by presenting the customer with a targeted, time-sensitive discount offer right after they complete their order, it persuades them to buy the same product again or a complementary/similar item.",
+  "type": "shopware-platform-plugin",
+  "version": "1.0.0",
+  "license": "CC0-1.0",
+  "authors": [
+    {
+      "name": "After Sale SW6 Plugin"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "AfterSaleSW6Plugin\\": "src/"
+    }
+  },
+  "require": {
+    "shopware/core": ">=6.7.0 <=6.8.0",
+    "shopware/storefront": ">=6.7.0 <=6.8.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "AfterSaleSW6Plugin\\AfterSaleSW6Plugin",
+    "plugin-icon": "src/Resources/config/logo.png",
+    "copyright": "(c) by After Sale SW6 Plugin",
+    "label": {
+      "en-GB": "After Sale",
+      "de-DE": "Nachkauf"
+    },
+    "description": {
+      "de-DE": "Das Nachkauf-SW6-Erweiterung nutzt den Moment des Kaufs, um unmittelbar nach Abschluss der Bestellung Wiederkäufe zu fördern, indem es dem Kunden ein gezieltes, zeitlich begrenztes Rabattangebot unterbreitet und ihn dazu bewegt, dasselbe Produkt erneut oder einen ergänzenden/ähnlichen Artikel zu kaufen.",
+      "en-GB": "The After Sale SW6 plugin leverages the moment of purchase to immediately drive repeat sales by presenting the customer with a targeted, time-sensitive discount offer right after they complete their order, it persuades them to buy the same product again or a complementary/similar item."
+    }
+  }
+}

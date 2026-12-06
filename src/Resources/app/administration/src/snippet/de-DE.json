@@ -1,0 +1,29 @@
+{
+    "after-sale-products": {
+        "title": "Nachkauf",
+        "detail": {     
+            "generalSettings": {
+                "cardTitle": "Nachkauf-Einstellungen",
+                "afterSaleProductActive": "Nachkauf für dieses Produkt aktivieren",
+                "afterSaleProductActiveHelpText": "Nachkauf für dieses Produkt aktivieren",
+                "autoAddProductToCartLabel": "Produkt automatisch zum Warenkorb hinzufügen",
+                "autoAddProductToCartHelpText": "Wenn aktiviert, wird das ausgewählte Produkt automatisch dem Warenkorb des Kunden hinzugefügt",
+                "autoAddDiscountToCartLabel": "Rabatt automatisch zum Warenkorb hinzufügen",
+                "autoAddDiscountToCartHelpText": "Wenn aktiviert, wird der Rabatt automatisch dem Warenkorb des Kunden hinzugefügt",
+                "promotedProductLabel": "Zu bewerbendes Produkt auswählen",
+                "promotedProductedHelpText": "Das ausgewählte Produkt wird dem Kunden mit einem Rabatt empfohlen",
+                "promotedProductPlaceholder": "Produkt auswählen...",
+                "percentageDiscountLabel": "Prozentualer Rabatt",
+                "percentageDiscountHelpText": "Geben Sie die Höhe des Rabatts in Prozent (%) an, den Sie den Kunden gewähren möchten",
+                "discountTypePercent": "Prozentual",
+                "discountTypeAmount": "Betrag",
+                "discountTypeLabel": "Rabattart auswählen",
+                "discountTypePercentLabel": "Prozentsatz",
+                "discountTypeHelpText": "Wählen Sie eine Rabattart, um festzulegen, wie der Rabatt auf das ausgewählte Produkt angewendet wird.",
+                "discountExpirationLabel": "Ablauf des Rabatts (Minuten)",
+                "discountExpirationHelpText": "Geben Sie die Anzahl der Minuten ein, in denen der Rabatt aktiv bleiben soll. 60 Minuten ist die empfohlene Zeit.",
+                "minuteLabel": "Minuten"
+            }
+        }
+    }
+}

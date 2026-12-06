@@ -1,0 +1,44 @@
+{
+    "afterSale": {
+        "pageTitle": "After Sale Discounts",
+        "noImage": "No image",
+        "discountLineItemLabel": "After Sale Discount - %code%",
+        "account": {
+            "title": "After Sale Discounts",
+            "afterSaleText": "This page contains the list of your After Sale Discounts",
+            "columnCode": "Discount Code",
+            "columnStatus": "Status",
+            "afterSaleNoDiscountTitle": "No Exclusive Rewards Yet",
+            "afterSaleNoDiscount": "You haven't received any after sale rewards yet. Place an order to unlock exclusive discounts and special offers tailored just for you!",
+            "browseOffers": "Start Shopping",
+            "pageTitle": "My After Sale Discounts",
+            "pageSubtitle": "Manage and redeem the special offers unlocked by your recent purchases."
+        },
+        "status": {
+            "used": "Used",
+            "expired": "Expired",
+            "active": "Active"
+        },
+        "header":{
+            "code": "Code",
+            "discount": "Discount",
+            "status": "Status",
+            "product": "Product",
+            "expires": "Valid until"
+        },
+        "carousel": {
+            "prev": "Previous",
+            "next": "Next"
+        },
+        "modal":{
+            "closeBtnLabel": "Close",
+            "headingBadgeLabel": "Exclusive Appreciation Reward",
+            "headingLabel": "A Special Thank You!",
+            "description": "As a token of our appreciation for your patronage, we've unlocked a <strong>one-time price </strong>discount for you.",
+            "product": "%productName% at <b>%percentageDiscount%% discount</b>",
+            "timerText": "Offer expires in:",
+            "btnViewCartLabel": "View Cart",
+            "btnViewDiscountsLabel": "View Discounts"
+        }
+    }
+}

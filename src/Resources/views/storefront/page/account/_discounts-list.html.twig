@@ -1,0 +1,77 @@
+<div id="afterSaleDiscountTable" class="after-sale-listing p-3" data-listing-wrapper="true">
+
+    <div class="mb-4 ps-2">
+        <h3 class="fw-bold text-dark mb-1">
+            {{ "afterSale.account.pageTitle"|trans|sw_sanitize }}
+        </h3>
+        <p class="text-muted mb-0">
+            {{ "afterSale.account.pageSubtitle"|trans|sw_sanitize }}
+        </p>
+    </div>
+
+    <div class="table-responsive border-0">        
+        <table class="table table-borderless align-middle" style="border-collapse: separate; border-spacing: 0 12px;">
+            <thead>
+                <tr class="text-muted small text-uppercase">
+                    <th class="ps-4 fw-bold" style="letter-spacing: 0.05em;">{{ "afterSale.header.product"|trans }}</th>
+                    <th class="fw-bold text-center">{{ "afterSale.header.discount"|trans }}</th>
+                    <th class="fw-bold text-center">{{ "afterSale.header.code"|trans }}</th>
+                    <th class="fw-bold text-center">{{ "afterSale.header.status"|trans }}</th>
+                    <th class="pe-4 fw-bold text-end">{{ "afterSale.header.expires"|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for discount in discounts %}
+                    <tr class="shadow-sm rounded-4 bg-white overflow-hidden align-middle mb-3">
+                        <td class="ps-4 py-3 rounded-start-4">
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <a href="{{ seoUrl('frontend.detail.page', { productId: discount.promotedProductId }) }}" 
+                                       class="fw-bold text-dark text-decoration-none d-block hover-primary" target="_blank">
+                                        {{ discount.promotedProduct.translated.name|u.truncate(30, '...') }}
+                                    </a>
+                                    <span class="text-muted smaller">ID: {{ discount.promotedProduct.productNumber|slice(0,8) }}</span>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="py-3 text-center">
+                            <span class="fs-5 fw-extra-bold text-primary">{{ discount.percentageDiscount }}%</span>
+                            <div class="smaller text-muted text-uppercase" style="font-size: 0.65rem;">OFF</div>
+                        </td>
+
+                        <td class="py-3 text-center">
+                            <code class="px-3 py-2 bg-light border rounded text-dark fw-bold" style="font-size: 0.9rem; border-style: dashed !important;">
+                                {{ discount.discountCode }}
+                            </code>
+                        </td>
+
+                        <td class="py-3 text-center">
+                            {% set isExpired = date() > discount.createdAt|date_modify("+" ~ discount.discountExpiration ~ " minutes") %}
+                            {% if discount.discountedOrderId %}
+                                <span class="badge-status used">
+                                    <span class="dot"></span> {{ "afterSale.status.used"|trans }}
+                                </span>
+                            {% elseif isExpired %}
+                                <span class="badge-status expired">
+                                    <span class="dot"></span> {{ "afterSale.status.expired"|trans }}
+                                </span>
+                            {% elseif discount.active %}
+                                <span class="badge-status active">
+                                    <span class="dot"></span> {{ "afterSale.status.active"|trans }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="pe-4 py-3 text-end rounded-end-4">
+                            <div class="text-dark small fw-medium">
+                                <i class="bi bi-clock-history me-1 text-muted"></i>
+                                {{ discount.createdAt|date_modify("+" ~ discount.discountExpiration ~ " minutes")|date("d M, H:i") }}
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

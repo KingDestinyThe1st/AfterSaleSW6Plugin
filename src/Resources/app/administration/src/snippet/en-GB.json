@@ -1,0 +1,29 @@
+{
+    "after-sale-products": {
+        "title": "After Sale",
+        "detail": {
+            "generalSettings": {
+                "cardTitle": "After Sale settings",
+                "afterSaleProductActive": "Activate After Sale for this product",
+                "afterSaleProductActiveHelpText": "Activate After Sale for this product",
+                "autoAddProductToCartLabel": "Automatically Add Product to Cart",
+                "autoAddProductToCartHelpText": "When enabled, the selected product will be automatically added to the customer cart/basket",
+                "autoAddDiscountToCartLabel": "Automatically Add Discount To Cart",
+                "autoAddDiscountToCartHelpText": "When enabled, the discount will be added automatically to the customer cart/basket",
+                "promotedProductLabel": "Select a product to promote",
+                "promotedProductedHelpText": "The selected product will be recommended to the customer at a discount",
+                "promotedProductPlaceholder": "Select a product...",
+                "percentageDiscountLabel": "Percentage Discount",
+                "percentageDiscountHelpText": "Enter the amount of discount in percentage (%) you want to give to customers",
+                "discountTypePercent": "Percentage",
+                "discountTypeAmount": "Amount",
+                "discountTypeLabel": "Select a discount type",
+                "discountTypePercentLabel": "Percentage",
+                "discountTypeHelpText": "Select a discount type to determine how the discount is applied to the chosen product.",
+                "discountExpirationLabel": "Discount expiration (Minutes)",
+                "discountExpirationHelpText": "Enter the number of minutes you want the discount to remain active. 60 minutes is the recommended time.",
+                "minuteLabel": "Minutes"
+            }
+        }
+    }
+}

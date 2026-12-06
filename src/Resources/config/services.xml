@@ -1,0 +1,86 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleProduct\AfterSaleProductDefinition">
+            <tag name="shopware.entity.definition" entity="alpha_ceema_after_sale_product" />
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleProduct\AfterSaleProductExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleDiscount\AfterSaleDiscountDefinition">
+            <tag name="shopware.entity.definition" entity="alpha_ceema_after_sale_discount" />
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleDiscount\AfterSaleDiscountExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Storefront\Page\Account\AfterSaleDiscount\AfterSaleDiscountPageLoader" public="true">
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader" />
+            <argument type="service" id="alpha_ceema_after_sale_discount.repository" />
+        </service>
+
+        <!-- Storefront Controllers Begin -->
+        <service id="AfterSaleSW6Plugin\Storefront\Controller\AfterSaleDiscountController" public="true">
+            <argument type="service" id="AfterSaleSW6Plugin\Storefront\Page\Account\AfterSaleDiscount\AfterSaleDiscountPageLoader" />
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+        <!-- Storefront Controllers End -->
+
+        <!-- Subscribers start-->
+
+        <service id="AfterSaleSW6Plugin\Subscriber\CheckoutOrderSubscriber">
+            <tag name="kernel.event_subscriber"/>
+            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Subscriber\PromotionSubscriber">
+            <tag name="kernel.event_subscriber"/>
+            <argument type="service" id="AfterSaleSW6Plugin\Core\Checkout\Cart\service\AfterSaleDiscountService"/>
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\CartPersister"/>
+            <argument type="service" id="translator"/>
+            <argument type="service" id="Shopware\Core\System\Locale\LanguageLocaleCodeProvider"/>
+        </service>
+
+        <service id="AfterSaleSW6Plugin\Subscriber\CheckoutPageSubscriber">
+            <tag name="kernel.event_subscriber"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
+            <argument type="service" id="Shopware\Core\Checkout\Cart\LineItemFactoryHandler\ProductLineItemFactory"/>
+            <argument type="service" id="alpha_ceema_after_sale_product.repository"/>
+        </service>
+
+        <!-- Subscribers end-->
+
+        <!-- Services begin -->
+        <service id="AfterSaleSW6Plugin\Core\Checkout\Cart\Service\AfterSaleDiscountService">
+            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+        </service>
+        <!-- Services end-->
+
+
+        <service id="AfterSaleSW6Plugin\Core\Checkout\Cart\AfterSaleCartProcessor">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
+            <argument type="service" id="Psr\Log\LoggerInterface"/>
+            <argument type="service" id="Shopware\Core\Framework\DataAbstractionLayer\Cache\EntityCacheKeyGenerator"/>
+            <argument type="service" id="translator"/>
+            <argument type="service" id="Shopware\Core\System\Locale\LanguageLocaleCodeProvider"/>
+            <tag name="shopware.cart.processor" priority="4500"/>
+        </service> 
+
+        <service id="AfterSaleSW6Plugin\Core\Checkout\Cart\AfterSaleCartCollector">
+            <tag name="shopware.cart.collector" priority="4500"/>
+            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+        </service>
+
+    </services>
+</container>

@@ -1,0 +1,11 @@
+{% extends '@Storefront/storefront/page/account/sidebar.html.twig' %}
+
+{% block page_account_sidebar_link_orders %}
+    {{ parent() }}
+    
+    <a href="{{ path('frontend.account.after-sale-discount.page') }}"
+       title="{{ "afterSale.pageTitle"|trans|sw_sanitize }}"
+       class="list-group-item list-group-item-action account-aside-item">
+       {{ "afterSale.pageTitle"|trans|sw_sanitize }}
+    </a>
+{% endblock %}

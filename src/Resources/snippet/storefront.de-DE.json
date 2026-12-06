@@ -1,0 +1,44 @@
+{
+    "afterSale": {
+        "pageTitle": "Nachkauf-Rabatte",
+        "noImage": "Kein Bild",
+        "discountLineItemLabel": "Nachkauf-Rabatt - %code%",
+        "account": {
+            "title": "Nachkauf-Rabatte",
+            "afterSaleText": "Diese Seite enthält eine Liste Ihrer Nachkauf-Rabatte",
+            "columnCode": "Rabattcode",
+            "columnStatus": "Status",
+            "afterSaleNoDiscountTitle": "Noch keine exklusiven Prämien",
+            "afterSaleNoDiscount": "Sie haben bisher noch keine Nachkauf-Prämien erhalten. Geben Sie eine Bestellung auf, um exklusive Rabatte und speziell auf Sie zugeschnittene Angebote freizuschalten!",
+            "browseOffers": "Jetzt shoppen",
+            "pageTitle": "Meine Nachkauf-Rabatte",
+            "pageSubtitle": "Verwalten und lösen Sie Sonderangebote ein, die durch Ihre letzten Einkäufe freigeschaltet wurden."
+        },
+        "status": {
+            "used": "Eingelöst",
+            "expired": "Abgelaufen",
+            "active": "Aktiv"
+        },
+        "header":{
+            "code": "Code",
+            "discount": "Rabatt",
+            "status": "Status",
+            "product": "Produkt",
+            "expires": "Gültig bis"
+        },
+        "carousel": {
+            "prev": "Vorheriges",
+            "next": "Nächstes"
+        },
+        "modal":{
+            "closeBtnLabel": "Schließen",
+            "headingBadgeLabel": "Exklusive Dankeschön-Prämie",
+            "headingLabel": "Ein herzliches Dankeschön!",
+            "description": "Als Zeichen unserer Wertschätzung für Ihren Einkauf haben wir einen <strong>einmaligen Sonderpreis</strong> für Sie freigeschaltet.",
+            "product": "%productName% mit <b>%percentageDiscount%% Rabatt</b>",
+            "timerText": "Angebot läuft ab in:",
+            "btnViewCartLabel": "Warenkorb anzeigen",
+            "btnViewDiscountsLabel": "Rabatte ansehen"
+        }
+    }
+}

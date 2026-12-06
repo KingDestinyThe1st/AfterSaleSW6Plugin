@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/page/account/_page.html.twig' %}
+
+{% block page_account_main_content %}
+    <div id ="afterSaleDiscountPage" class="account-after-sale-discounts">    
+        {% if discounts|length > 0 %}
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+                {% sw_include '@AfterSaleSW6Plugin/storefront/page/account/_discounts-list.html.twig' %}
+            </div>
+        {% else %}
+            <div class="card border-0 shadow-sm rounded-4 py-5">
+                <div class="card-body text-center">
+                    <div class="empty-state-icon mb-4">
+                        <div class="bg-light d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 80px; height: 80px;">
+                            <i class="bi bi-ticket-perforated text-muted opacity-50" style="font-size: 2.5rem;"></i>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-dark">
+                        {{ "afterSale.account.afterSaleNoDiscountTitle"|trans|sw_sanitize }}
+                    </h5>
+                    <p class="text-muted mx-auto mb-4" style="max-width: 350px;">
+                        {{ "afterSale.account.afterSaleNoDiscount"|trans|sw_sanitize }}
+                    </p>
+
+                    <a href="{{ path('frontend.home.page') }}" class="btn btn-primary px-4 py-2 rounded-pill fw-bold">
+                        {{ "afterSale.account.browseOffers"|trans|sw_sanitize }}
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

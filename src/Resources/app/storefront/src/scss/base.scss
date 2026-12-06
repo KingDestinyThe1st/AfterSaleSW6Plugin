@@ -1,0 +1,235 @@
+
+/* --- Variables with Fallbacks --- */
+$alpha-ceema-modal-btn-bg-color: #186ef2 !default;
+$alpha-ceema-modal-btn-hover-color: #1458c7 !default;
+$alpha-ceema-modal-btn-hover-shadow-color: rgba(24, 110, 242, 0.3) !default;
+$alpha-ceema-modal-btn-text-color: #ffffff !default;
+$alpha-ceema-modal-timer-bg-color: #0f172a !default;
+$alpha-ceema-modal-timer-border-color: rgba(255, 255, 255, 0.1) !default;
+$alpha-ceema-modal-timer-box-shadow-color: rgba(0, 0, 0, 0.1) !default;
+$alpha-ceema-modal-timer-text-color: #ffffff !default;
+$alpha-ceema-modal-timer-counter-color: #fbbf24 !default;
+$alpha-ceema-modal-heading-text-color: #1e293b !default;
+$alpha-ceema-modal-heading-badge-text-color: #ffffff !default;
+$alpha-ceema-modal-heading-badge-bg-color: #28a745 !default;
+$alpha-ceema-modal-image-column-bg: #f8f9fa !default;
+$alpha-ceema-modal-image-text-bg-color: #4a545b80 !default;
+$alpha-ceema-modal-image-text-color: #ffffff !default;
+
+// Mobile responsiveness tweaks
+@media (max-width: 767.98px) {
+    #afterSaleModal {
+        .col-md-5 {
+            height: 250px;
+        }
+        .modal-body {
+            padding-left: 1.5rem ;
+            padding-right: 1.5rem ;
+        }
+    }
+}
+
+
+/* --- Optimized for Bootstrap 5.3 --- */
+
+/* 1. Frosted Glass Backdrop (Applied to the fade class when modal is open) */
+.modal-backdrop.show {
+    opacity: 0.8 ;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* 2. Modal Content Refinement */
+#afterSaleModal .modal-content {
+    border: none;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* 3. Left Column (Carousel Side) */
+#afterSaleModal .col-md-5.bg-light {
+    background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%) ;
+    border-right: 1px solid rgba(0,0,0,0.05);
+}
+
+#afterSaleModal .carousel-item img {
+    max-height: 350px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.1));
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#afterSaleModal .carousel:hover img {
+    transform: scale(1.05);
+}
+
+/* 4. Timer Container - Enhanced Urgency */
+#afterSaleModal .timer-container.bg-dark {
+    background-color: $alpha-ceema-modal-timer-bg-color ; /* Modern Slate-900 */
+    border: 1px solid #{$alpha-ceema-modal-timer-border-color};
+    position: relative;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+#afterSaleModal #after-sale-offer-timer {
+    font-family: 'Monaco', 'Consolas', monospace;
+    color: $alpha-ceema-modal-timer-counter-color; /* Bootstrap Yellow-400 */
+    letter-spacing: 0.1rem;
+    font-variant-numeric: tabular-nums; /* Prevents text jumping while counting */
+}
+
+/* 5. Typography & Headings */
+#afterSaleModal h2.fw-bold {
+    color: $alpha-ceema-modal-heading-text-color;
+    letter-spacing: -0.025em;
+}
+
+#afterSaleModal .text-muted {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* 6. Buttons - Modern Bootstrap 5.3 elevation */
+#afterSaleModal .btn-primary {
+    --bs-btn-bg: #{$alpha-ceema-modal-btn-bg-color};
+    --bs-btn-border-color: #{$alpha-ceema-modal-btn-bg-color};
+    --bs-btn-hover-bg: #{$alpha-ceema-modal-btn-hover-color};
+    --bs-btn-color: #{$alpha-ceema-modal-btn-text-color};
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
+}
+
+#afterSaleModal .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px #{$alpha-ceema-modal-btn-hover-shadow-color} ;
+    color: #{$alpha-ceema-modal-btn-text-color};
+}
+
+/* 7. Product List Spacing */
+#afterSaleModal p.text-muted.my-0 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0 ;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+#afterSaleModal .badge.rounded-pill {
+    padding: 0.5em 1.2em;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    margin-left: 1.5em;
+}
+
+#after-sale-offer-timer-heading {
+    color: $alpha-ceema-modal-timer-text-color ;
+    opacity: 0.9;
+}
+
+#afterSaleModal .badge.bg-success {
+    background-color: $alpha-ceema-modal-heading-badge-bg-color ;
+    color: $alpha-ceema-modal-heading-badge-text-color ;
+}
+
+#afterSaleModal .col-md-5.bg-light {
+    background-color: $alpha-ceema-modal-image-column-bg ;
+    background: $alpha-ceema-modal-image-column-bg ;
+}
+
+#afterSaleModal .bg-dark.bg-opacity-50 {
+    background: $alpha-ceema-modal-image-text-bg-color ;
+}
+
+#afterSaleModal p.m-0.small {
+    color: $alpha-ceema-modal-image-text-color ;
+}
+
+#afterSaleDiscountTable {
+    /* Modern Table Reset */
+    .after-sale-listing {
+        background-color: #f8fafc; // Light slate background to make white rows pop
+        border-radius: 1rem;
+
+        .table {
+            // Floating row effect
+            tbody tr {
+                background-color: #ffffff;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+                
+                &:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+                    background-color: #ffffff ;
+                }
+            }
+        }
+    }
+
+    /* Custom Status Badges */
+    .badge-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        
+        .dot {
+            height: 6px;
+            width: 6px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        &.active {
+            background-color: #ecfdf5;
+            color: #059669;
+            .dot { background-color: #10b981; }
+        }
+        
+        &.used {
+            background-color: #eff6ff;
+            color: #2563eb;
+            .dot { background-color: #3b82f6; }
+        }
+
+        &.expired {
+            background-color: #fef2f2;
+            color: #dc2626;
+            .dot { background-color: #ef4444; }
+        }
+    }
+
+    /* Typography & Helpers */
+    .fw-extra-bold { font-weight: 800; }
+    .smaller { font-size: 0.8em; }
+    .hover-primary:hover { color: var(--bs-primary) ; }
+}
+
+
+#afterSaleDiscountPage {
+    .empty-state-icon {
+        animation: fadeInDown 0.6s ease-out;
+        
+        i {
+            // Subtle bounce to draw attention
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}

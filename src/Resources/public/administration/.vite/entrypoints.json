@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/AfterSaleSW6Plugin/administration/",
+  "entryPoints": {
+    "alpha-ceema-after-sale": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/AfterSaleSW6Plugin/administration/assets/alpha-ceema-after-sale-CfB2mH3c.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

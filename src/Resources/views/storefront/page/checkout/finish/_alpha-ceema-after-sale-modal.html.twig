@@ -1,0 +1,123 @@
+{% block alpha_ceema_after_sale_modal %}
+
+    <div class="modal fade"  alpha-ceema-after-sale-modal-plugin
+        id="afterSaleModal" 
+        data-bs-backdrop="static" 
+        data-bs-keyboard="false" 
+        tabindex="-1" 
+        aria-hidden="true"
+        data-discount-timer-plugin="true"
+        data-discount-timer-plugin-options='{{ {
+            "dates": customFields.AfterSaleSW6PluginCreatedDates,
+            "timers": customFields.AfterSaleSW6PluginTimers
+        }|json_encode }}'
+    >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                
+                <div class="row g-0">
+                    {% block alpha_ceema_after_sale_slider %}
+                        <div class="col-md-5 bg-light d-flex align-items-center justify-content-center p-4">
+                            {# Unique ID for the carousel #}
+                            {% set carouselId = 'carousel-' ~ page.order.id %}
+
+                            <div id="{{ carouselId }}" class="carousel slide" data-bs-ride="carousel">
+                                
+                                <div class="carousel-inner">
+                                    {% for discount in afterSaleDiscounts %}
+                                        {# The first item MUST have the 'active' class #}
+                                        <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                            {% if discount.promotedProduct.cover.media.url %}
+                                                <img src="{{ discount.promotedProduct.cover.media.url }}" 
+                                                    alt="{{ discount.promotedProduct.translated.name }}" 
+                                                    class="d-block w-100 img-fluid rounded shadow-sm">
+                                            {% else %}
+                                                {# Fallback if no product image exists #}
+                                                <div class="d-flex align-items-center justify-content-center bg-secondary text-white rounded shadow-sm" style="height: 300px; width: 100%;">
+                                                    {{ "afterSale.noImage"|trans|sw_sanitize }}
+                                                </div>
+                                            {% endif %}
+                                            
+                                            {# Optional: Add a caption with the product name #}
+                                            <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                                                <p class="m-0 small">{{ discount.promotedProduct.translated.name }}</p>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+
+                                {# Only show controls if there is more than one item #}
+                                {% if afterSaleDiscounts.count > 1 %}
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#{{ carouselId }}" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden"> {{ "afterSale.carousel.prev"|trans|sw_sanitize }} </span>
+                                    </button>
+                                    <button class="carousel-control-next" type="button" data-bs-target="#{{ carouselId }}" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden"> {{ "afterSale.carousel.next"|trans|sw_sanitize }} </span>
+                                    </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    <div class="col-md-7">
+                        {% block alpha_ceema_after_sale_modal_header %}
+                            <div class="modal-header border-0 pb-0 m-2">
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ "afterSale.modal.closeBtnLabel"|trans|sw_sanitize }}"></button>
+                            </div>
+                        {% endblock %}
+
+                        {% block alpha_ceema_after_sale_modal_body %}
+                            <div class="modal-body ps-md-0 pe-md-5 pb-5">
+
+                                {% block alpha_ceema_after_sale_modal_heading %}
+                                    {% block alpha_ceema_after_sale_modal_heading_badge %}
+                                        <span class="badge rounded-pill bg-success mb-2 mx-4"> {{ "afterSale.modal.headingBadgeLabel"|trans|sw_sanitize }}</span>
+                                    {% endblock %}
+
+                                    <h2 class="fw-bold mb-3 mx-4"> {{ "afterSale.modal.headingLabel"|trans|sw_sanitize }} </h2>
+                                {% endblock %}
+
+                                {% block alpha_ceema_after_sale_modal_description %}
+                                    <div class="text-muted mx-4">{{ "afterSale.modal.description"|trans|sw_sanitize }}</div>
+                                {% endblock %}
+
+                                {% for discount in afterSaleDiscounts %}
+                                    <p class="text-muted my-0 py-0 mx-4">
+                                        {% sw_icon 'arrow-right' style { 'size': 'sm' } %} {{ "afterSale.modal.product"|trans({'%productName%': discount.promotedProduct.translated.name, '%percentageDiscount%': discount.percentageDiscount })|sw_sanitize }}
+                                    </p>
+                                {% endfor %}
+                                
+                                {% block alpha_ceema_after_sale_timer %}
+                                    <div class="timer-container bg-dark text-white rounded-3 p-3 text-center mb-4 my-4 mx-4">
+                                        <div id="after-sale-offer-timer-heading" class="small text-uppercase fw-light mb-1">{{ "afterSale.modal.timerText"|trans|sw_sanitize }}</div>
+                                        <div id="after-sale-offer-timer" class="h2 fw-mono mb-0"></div>
+                                    </div>
+                                {% endblock %}
+
+                                {% set hasManualActions = customFields.AfterSaleSW6PluginHasManualActions %}
+
+                                {% block alpha_ceema_after_sale_action_btn %}
+                                <div class="mx-4">
+                                    {% if hasManualActions == false %}
+                                        <a href="{{ path('frontend.checkout.cart.page') }}" class="btn btn-primary btn-lg w-100 py-3 fw-bold shadow">
+                                            {{ "afterSale.modal.btnViewCartLabel"|trans|sw_sanitize }}
+                                        </a>
+                                    {% else %}
+                                        <a href="{{ path('frontend.account.after-sale-discount.page') }}" class="btn btn-primary btn-md w-100 py-2 fw-bold shadow">
+                                            {{ "afterSale.modal.btnViewDiscountsLabel"|trans|sw_sanitize }}
+                                        </a>
+                                    {% endif %}
+                                </div>    
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    
+{% endblock %}
