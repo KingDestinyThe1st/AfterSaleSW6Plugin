@@ -22,7 +22,7 @@ use AfterSaleSW6Plugin\Core\Content\AfterSaleDiscount\AfterSaleDiscountCollectio
 
 class AfterSaleDiscountDefinition extends EntityDefinition
 {
-    public const ENTITY_NAME = 'alpha_ceema_after_sale_discount';
+    public const ENTITY_NAME = 'after_sale_discount';
 
     public function getEntityName(): string
     {

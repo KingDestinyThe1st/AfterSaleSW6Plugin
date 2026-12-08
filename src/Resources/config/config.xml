@@ -16,7 +16,7 @@
                 <label>Modal Button Background Color</label>
                 <label lang="de-DE">Modal-Button-Hintergrundfarbe</label>
                 <defaultValue>#186ef2</defaultValue>
-                <css>alpha-ceema-modal-btn-bg-color</css>
+                <css>modal-btn-bg-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -24,7 +24,7 @@
                 <label>Modal Button Hover Background Color</label>
                 <label lang="de-DE">Modal-Button Hover-Hintergrundfarbe</label>
                 <defaultValue>#1458c7</defaultValue>
-                <css>alpha-ceema-modal-btn-hover-color</css>
+                <css>modal-btn-hover-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -32,7 +32,7 @@
                 <label>Modal Button Hover Shadow Color</label>
                 <label lang="de-DE">Modal-Button Hover-Schattenfarbe</label>
                 <defaultValue>#186ef24d</defaultValue>
-                <css>alpha-ceema-modal-btn-hover-shadow-color</css>
+                <css>modal-btn-hover-shadow-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -40,7 +40,7 @@
                 <label>Modal Button Text Color</label>
                 <label lang="de-DE">Modal-Button Textfarbe</label>
                 <defaultValue>#ffffff</defaultValue>
-                <css>alpha-ceema-modal-btn-text-color</css>
+                <css>modal-btn-text-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -48,7 +48,7 @@
                 <label>Modal Timer Background Color</label>
                 <label lang="de-DE">Modal-Timer Hintergrundfarbe</label>
                 <defaultValue>#0f172a</defaultValue>
-                <css>alpha-ceema-modal-timer-bg-color</css>
+                <css>modal-timer-bg-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -56,7 +56,7 @@
                 <label>Modal Timer Border Color</label>
                 <label lang="de-DE">Modal-Timer Rahmenfarbe</label>
                 <defaultValue>rgba(255, 255, 255, 0.1)</defaultValue>
-                <css>alpha-ceema-modal-timer-border-color</css>
+                <css>modal-timer-border-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -64,7 +64,7 @@
                 <label>Modal Timer Box Shadow Color</label>
                 <label lang="de-DE">Modal-Timer Box-Schattenfarbe</label>
                 <defaultValue>rgba(0, 0, 0, 0.1)</defaultValue>
-                <css>alpha-ceema-modal-timer-box-shadow-color</css>
+                <css>modal-timer-box-shadow-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -72,7 +72,7 @@
                 <label>Modal Timer Text Color</label>
                 <label lang="de-DE">Modal Timer-Textfarbe</label>
                 <defaultValue>#ffffff</defaultValue>
-                <css>alpha-ceema-modal-timer-text-color</css>
+                <css>modal-timer-text-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -80,7 +80,7 @@
                 <label>Modal Timer Counter Color</label>
                 <label lang="de-DE">Modal-Timer-Zählerfarbe</label>
                 <defaultValue>#fbbf24</defaultValue>
-                <css>alpha-ceema-modal-timer-counter-color</css>
+                <css>modal-timer-counter-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -88,7 +88,7 @@
                 <label>Modal Heading Text Color</label>
                 <label lang="de-DE">Modal-Überschrift Textfarbe</label>
                 <defaultValue>#1e293b</defaultValue>
-                <css>alpha-ceema-modal-heading-text-color</css>
+                <css>modal-heading-text-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -96,7 +96,7 @@
                 <label>Modal Heading Badge Text Color</label>
                 <label lang="de-DE">Modal-Überschrift Badge-Textfarbe</label>
                 <defaultValue>#ffffff</defaultValue>
-                <css>alpha-ceema-modal-heading-badge-text-color</css>
+                <css>modal-heading-badge-text-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -104,7 +104,7 @@
                 <label>Modal Heading Badge Background Color</label>
                 <label lang="de-DE">Modal-Überschrift Badge-Hintergrundfarbe</label>
                 <defaultValue>#28a745</defaultValue>
-                <css>alpha-ceema-modal-heading-badge-bg-color</css>
+                <css>modal-heading-badge-bg-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -112,7 +112,7 @@
                 <label>Modal Image Background Color</label>
                 <label lang="de-DE">Modal-Bild Hintergrundfarbe</label>
                 <defaultValue>#f8f9fa</defaultValue>
-                <css>alpha-ceema-modal-image-column-bg</css>
+                <css>modal-image-column-bg</css>
             </input-field>
 
 
@@ -122,7 +122,7 @@
                 <label>Modal Image Text Background Color</label>
                 <label lang="de-DE">Modal-Bildtext Hintergrundfarbe</label>
                 <defaultValue>#4a545b80</defaultValue>
-                <css>alpha-ceema-modal-image-text-bg-color</css>
+                <css>modal-image-text-bg-color</css>
             </input-field>
 
             <input-field type="colorpicker">
@@ -130,7 +130,7 @@
                 <label>Modal Image Text Color</label>
                 <label lang="de-DE">Modal-Bildtext Farbe</label>
                 <defaultValue>#ffffff</defaultValue>
-                <css>alpha-ceema-modal-image-text-color</css>
+                <css>modal-image-text-color</css>
             </input-field>
 
     </card>

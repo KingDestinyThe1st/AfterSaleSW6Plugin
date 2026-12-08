@@ -2,12 +2,12 @@
 
 {% block base_esi_footer %}
 
-    {% block alpha_ceema_after_sale_modal_content %}
+    {% block after_sale_modal_content %}
 
         {% set afterSaleDiscounts = page.order.getExtension('afterSaleDiscounts') %}
 
         {% if afterSaleDiscounts.count > 0 %}
-            {% sw_include '@AfterSaleSW6Plugin/storefront/page/checkout/finish/_alpha-ceema-after-sale-modal.html.twig' with { 
+            {% sw_include '@AfterSaleSW6Plugin/storefront/page/checkout/finish/_after-sale-modal.html.twig' with { 
                 afterSaleDiscounts: afterSaleDiscounts,
                 customFields: page.order.customFields
             } %}

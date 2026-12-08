@@ -8,29 +8,34 @@ Component.register('after-sale-product', {
     inject: ['repositoryFactory'],
 
     template,
-    
+
     watch: {
-        product: {
-            handler(newProduct) {
-                if (newProduct) {
+        'product.id': {
+            handler(newProductId) {
+                if (newProductId) {
                     this.initializeExtension();
                 }
             },
-            immediate: true
-        }
+            immediate: true,
+        },
     },
 
     computed: {
-        product() {
-            return Shopware.Store.get('swProductDetail').product;
+        productStore() {
+            return Shopware.Store.get('swProductDetail');
         },
 
-        parentProduct() {
-            return Shopware.Store.get('swProductDetail').parentProduct;
+        product() {
+            const { product, parentProduct } = this.productStore;
+            if (parentProduct?.id) {
+                return parentProduct;
+            }
+
+            return product;
         },
 
         isLoading() {
-            return Shopware.Store.get('swProductDetail').isLoading;
+            return this.productStore.isLoading;
         },
 
         ...mapPropertyErrors('afterSaleProduct', [
@@ -43,17 +48,11 @@ Component.register('after-sale-product', {
             'discountExpiration'
         ]),
 
-        hasParentAfterSaleProduct() {
-            return !!this.product?.parentId;
-        },
-
         discount() {
-            return discountData.map(option => {
-                return {
-                    id: option.id,
-                    name: this.$tc(option.name)
-                };
-            });
+            return discountData.map((option) => ({
+                id: option.id,
+                name: this.$tc(option.name),
+            }));
         },
 
         productSelectCriteria() {
@@ -68,13 +67,14 @@ Component.register('after-sale-product', {
 
         active: {
             get() {
-                return this.afterSaleExtension?.active ?? null;
+                return this.afterSaleExtension?.active ?? false;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
-                    this.afterSaleExtension.active = value;
+                    this.afterSaleExtension.active = Boolean(value);
                 }
-            }
+            },
         },
 
         promotedProductId: {
@@ -82,44 +82,48 @@ Component.register('after-sale-product', {
                 return this.afterSaleExtension?.promotedProductId ?? null;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
                     this.afterSaleExtension.promotedProductId = value;
                 }
-            }
+            },
         },
-        
+
         autoAddProductToCart: {
             get() {
-                return this.afterSaleExtension?.autoAddProductToCart ?? null;
+                return this.afterSaleExtension?.autoAddProductToCart ?? false;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
-                    this.afterSaleExtension.autoAddProductToCart = value;
+                    this.afterSaleExtension.autoAddProductToCart = Boolean(value);
                 }
-            }
+            },
         },
 
         autoAddDiscountToCart: {
             get() {
-                return this.afterSaleExtension?.autoAddDiscountToCart ?? null;
+                return this.afterSaleExtension?.autoAddDiscountToCart ?? false;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
-                    this.afterSaleExtension.autoAddDiscountToCart = value;
+                    this.afterSaleExtension.autoAddDiscountToCart = Boolean(value);
                 }
-            }
+            },
         },
 
         percentageDiscount: {
             get() {
-                return this.afterSaleExtension?.percentageDiscount ?? null;
+                return this.afterSaleExtension?.percentageDiscount ?? 0;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
-                    const validatedValue = (Number.isNaN(value) || value === 'NaN' || value === '') ? 0 : value;
-                    this.afterSaleExtension.percentageDiscount = validatedValue;
+                    const num = Number(value);
+                    this.afterSaleExtension.percentageDiscount = Number.isNaN(num) ? 0 : num;
                 }
-            }
+            },
         },
 
         discountType: {
@@ -127,28 +131,38 @@ Component.register('after-sale-product', {
                 return this.afterSaleExtension?.discountType ?? null;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
                     this.afterSaleExtension.discountType = value;
                 }
-            }
+            },
         },
 
         discountExpiration: {
             get() {
-                return this.afterSaleExtension?.discountExpiration ?? null;
+                return this.afterSaleExtension?.discountExpiration ?? 0;
             },
             set(value) {
+                this.ensureExtensionInitialized();
                 if (this.afterSaleExtension) {
-                    const validatedValue = (Number.isNaN(value) || value === 'NaN' || value === '') ? 0 : value;
-                    this.afterSaleExtension.discountExpiration = validatedValue;
+                    const num = Number(value);
+                    this.afterSaleExtension.discountExpiration = Number.isNaN(num) ? 0 : num;
                 }
-            }
-        }
+            },
+        },
     },
 
     methods: {
+        ensureExtensionInitialized() {
+            if (!this.afterSaleExtension) {
+                this.initializeExtension();
+            }
+        },
+
         initializeExtension() {
-            if (!this.product) return;
+            if (!this.product?.id) {
+                return;
+            }
 
             if (!this.product.extensions) {
                 this.product.extensions = {};
@@ -158,19 +172,15 @@ Component.register('after-sale-product', {
                 return;
             }
 
-            const repository = this.repositoryFactory.create('alpha_ceema_after_sale_product');
-            const newEntity = repository.create(Shopware.Context.api);
+            const repository = this.repositoryFactory.create('after_sale_product');
+            const afterSaleProduct = repository.create(Shopware.Context.api);
 
-            newEntity.productId = this.product.id;
-            
-            this.product.extensions.afterSaleProduct = newEntity;
+            afterSaleProduct.productId = this.product.id;
+            afterSaleProduct.active = false;
+            afterSaleProduct.autoAddProductToCart = false;
+            afterSaleProduct.autoAddDiscountToCart = false;
+
+            this.product.extensions.afterSaleProduct = afterSaleProduct;
         },
-
-        getInheritedValue(field) {
-            if (!this.product?.parentId) {
-                return null;
-            }
-            return this.parentProduct?.extensions?.afterSaleProduct?.[field] ?? null;
-        }
-    }
+    },
 });

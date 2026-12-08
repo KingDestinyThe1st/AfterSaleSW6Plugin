@@ -19,7 +19,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField
 
 class AfterSaleProductDefinition extends EntityDefinition
 {
-    public const ENTITY_NAME = 'alpha_ceema_after_sale_product';
+    public const ENTITY_NAME = 'after_sale_product';
 
     public function getEntityName(): string
     {

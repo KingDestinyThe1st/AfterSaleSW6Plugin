@@ -1,11 +1,11 @@
 {
-  "base": "/bundles/AfterSaleSW6Plugin/administration/",
+  "base": "/bundles/aftersalesw6plugin/administration/",
   "entryPoints": {
-    "alpha-ceema-after-sale": {
+    "after-sale-s-w6-plugin": {
       "css": [],
       "dynamic": [],
       "js": [
-        "/bundles/AfterSaleSW6Plugin/administration/assets/alpha-ceema-after-sale-CfB2mH3c.js"
+        "/bundles/aftersalesw6plugin/administration/assets/after-sale-s-w6-plugin-D3tz0YSs.js"
       ],
       "legacy": false,
       "preload": []

@@ -6,7 +6,7 @@
 
     <services>
         <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleProduct\AfterSaleProductDefinition">
-            <tag name="shopware.entity.definition" entity="alpha_ceema_after_sale_product" />
+            <tag name="shopware.entity.definition" entity="after_sale_product" />
         </service>
 
         <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleProduct\AfterSaleProductExtension">
@@ -14,7 +14,7 @@
         </service>
 
         <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleDiscount\AfterSaleDiscountDefinition">
-            <tag name="shopware.entity.definition" entity="alpha_ceema_after_sale_discount" />
+            <tag name="shopware.entity.definition" entity="after_sale_discount" />
         </service>
 
         <service id="AfterSaleSW6Plugin\Core\Content\AfterSaleDiscount\AfterSaleDiscountExtension">
@@ -23,7 +23,7 @@
 
         <service id="AfterSaleSW6Plugin\Storefront\Page\Account\AfterSaleDiscount\AfterSaleDiscountPageLoader" public="true">
             <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader" />
-            <argument type="service" id="alpha_ceema_after_sale_discount.repository" />
+            <argument type="service" id="after_sale_discount.repository" />
         </service>
 
         <!-- Storefront Controllers Begin -->
@@ -39,7 +39,7 @@
 
         <service id="AfterSaleSW6Plugin\Subscriber\CheckoutOrderSubscriber">
             <tag name="kernel.event_subscriber"/>
-            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+            <argument type="service" id="after_sale_discount.repository"/>
             <argument type="service" id="Psr\Log\LoggerInterface"/>
         </service>
 
@@ -56,14 +56,14 @@
             <tag name="kernel.event_subscriber"/>
             <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
             <argument type="service" id="Shopware\Core\Checkout\Cart\LineItemFactoryHandler\ProductLineItemFactory"/>
-            <argument type="service" id="alpha_ceema_after_sale_product.repository"/>
+            <argument type="service" id="after_sale_product.repository"/>
         </service>
 
         <!-- Subscribers end-->
 
         <!-- Services begin -->
         <service id="AfterSaleSW6Plugin\Core\Checkout\Cart\Service\AfterSaleDiscountService">
-            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+            <argument type="service" id="after_sale_discount.repository"/>
         </service>
         <!-- Services end-->
 
@@ -79,7 +79,7 @@
 
         <service id="AfterSaleSW6Plugin\Core\Checkout\Cart\AfterSaleCartCollector">
             <tag name="shopware.cart.collector" priority="4500"/>
-            <argument type="service" id="alpha_ceema_after_sale_discount.repository"/>
+            <argument type="service" id="after_sale_discount.repository"/>
         </service>
 
     </services>

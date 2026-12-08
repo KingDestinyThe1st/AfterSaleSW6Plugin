@@ -15,7 +15,7 @@ class Migration1767893732AfterSaleDiscount extends MigrationStep
     public function update(Connection $connection): void
     {
         $sql = <<<SQL
-                CREATE TABLE IF NOT EXISTS `alpha_ceema_after_sale_discount` (
+                CREATE TABLE IF NOT EXISTS `after_sale_discount` (
                     `id` BINARY(16) NOT NULL,
                     `order_id` BINARY(16) NOT NULL,
                     `discounted_order_id` BINARY(16) NULL,
@@ -31,11 +31,11 @@ class Migration1767893732AfterSaleDiscount extends MigrationStep
                     `created_at` DATETIME(3) NOT NULL,
                     `updated_at` DATETIME(3) NULL,
                     PRIMARY KEY (`id`),
-                    KEY `fk.alpha_ceema_after_sale_discount.order_id` (`order_id`),
-                    KEY `fk.alpha_ceema_after_sale_discount.discounted_order_id` (`discounted_order_id`),
-                    CONSTRAINT `fk.alpha_ceema_after_sale_discount.order_id` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`),
-                    CONSTRAINT `uniq.alpha_ceema_after_sale_discount.customer_id_discount_code` UNIQUE (`customer_id`, `discount_code`),
-                    CONSTRAINT `uniq.alpha_ceema_after_sale_discount.order_id_product_id` UNIQUE (`order_id`, `product_id`)
+                    KEY `fk.after_sale_discount.order_id` (`order_id`),
+                    KEY `fk.after_sale_discount.discounted_order_id` (`discounted_order_id`),
+                    CONSTRAINT `fk.after_sale_discount.order_id` FOREIGN KEY (`order_id`) REFERENCES `order` (`id`),
+                    CONSTRAINT `uniq.after_sale_discount.customer_id_discount_code` UNIQUE (`customer_id`, `discount_code`),
+                    CONSTRAINT `uniq.after_sale_discount.order_id_product_id` UNIQUE (`order_id`, `product_id`)
                 )
                     ENGINE = InnoDB
                     DEFAULT CHARSET = utf8mb4

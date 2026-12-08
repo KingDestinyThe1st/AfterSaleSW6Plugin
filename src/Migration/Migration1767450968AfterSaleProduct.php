@@ -15,7 +15,7 @@ class Migration1767450968AfterSaleProduct extends MigrationStep
     public function update(Connection $connection): void
     {
         $sql = <<<SQL
-                CREATE TABLE IF NOT EXISTS `alpha_ceema_after_sale_product` (
+                CREATE TABLE IF NOT EXISTS `after_sale_product` (
                     `id` BINARY(16) NOT NULL,
                     `product_id` BINARY(16) NOT NULL,
                     `promoted_product_id` BINARY(16) NULL,
@@ -28,10 +28,10 @@ class Migration1767450968AfterSaleProduct extends MigrationStep
                     `created_at` DATETIME(3) NOT NULL,
                     `updated_at` DATETIME(3),
                     PRIMARY KEY (`id`),
-                    KEY `fk.alpha_ceema_after_sale_product.product_id` (`product_id`),
+                    KEY `fk.after_sale_product.product_id` (`product_id`),
                     CONSTRAINT `fk.after_sale.promoted_product_id` FOREIGN KEY (`promoted_product_id`) REFERENCES `product` (`id`) ON DELETE SET NULL,
-                    CONSTRAINT `uniq.alpha_ceema_after_sale_product.product_id` UNIQUE (`product_id`),
-                    CONSTRAINT `fk.alpha_ceema_after_sale_product.product_id` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
+                    CONSTRAINT `uniq.after_sale_product.product_id` UNIQUE (`product_id`),
+                    CONSTRAINT `fk.after_sale_product.product_id` FOREIGN KEY (`product_id`) REFERENCES `product` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
                 )
                     ENGINE = InnoDB
                     DEFAULT CHARSET = utf8mb4
@@ -42,6 +42,6 @@ class Migration1767450968AfterSaleProduct extends MigrationStep
 
     public function updateDestructive(Connection $connection): void
     {
-        $connection->executeStatement('DROP TABLE IF EXISTS `alpha_ceema_after_sale_product`');
+        $connection->executeStatement('DROP TABLE IF EXISTS `after_sale_product`');
     }
 }

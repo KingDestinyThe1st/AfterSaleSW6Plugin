@@ -1,20 +1,20 @@
 
 /* --- Variables with Fallbacks --- */
-$alpha-ceema-modal-btn-bg-color: #186ef2 !default;
-$alpha-ceema-modal-btn-hover-color: #1458c7 !default;
-$alpha-ceema-modal-btn-hover-shadow-color: rgba(24, 110, 242, 0.3) !default;
-$alpha-ceema-modal-btn-text-color: #ffffff !default;
-$alpha-ceema-modal-timer-bg-color: #0f172a !default;
-$alpha-ceema-modal-timer-border-color: rgba(255, 255, 255, 0.1) !default;
-$alpha-ceema-modal-timer-box-shadow-color: rgba(0, 0, 0, 0.1) !default;
-$alpha-ceema-modal-timer-text-color: #ffffff !default;
-$alpha-ceema-modal-timer-counter-color: #fbbf24 !default;
-$alpha-ceema-modal-heading-text-color: #1e293b !default;
-$alpha-ceema-modal-heading-badge-text-color: #ffffff !default;
-$alpha-ceema-modal-heading-badge-bg-color: #28a745 !default;
-$alpha-ceema-modal-image-column-bg: #f8f9fa !default;
-$alpha-ceema-modal-image-text-bg-color: #4a545b80 !default;
-$alpha-ceema-modal-image-text-color: #ffffff !default;
+$modal-btn-bg-color: #186ef2 !default;
+$modal-btn-hover-color: #1458c7 !default;
+$modal-btn-hover-shadow-color: rgba(24, 110, 242, 0.3) !default;
+$modal-btn-text-color: #ffffff !default;
+$modal-timer-bg-color: #0f172a !default;
+$modal-timer-border-color: rgba(255, 255, 255, 0.1) !default;
+$modal-timer-box-shadow-color: rgba(0, 0, 0, 0.1) !default;
+$modal-timer-text-color: #ffffff !default;
+$modal-timer-counter-color: #fbbf24 !default;
+$modal-heading-text-color: #1e293b !default;
+$modal-heading-badge-text-color: #ffffff !default;
+$modal-heading-badge-bg-color: #28a745 !default;
+$modal-image-column-bg: #f8f9fa !default;
+$modal-image-text-bg-color: #4a545b80 !default;
+$modal-image-text-color: #ffffff !default;
 
 // Mobile responsiveness tweaks
 @media (max-width: 767.98px) {
@@ -66,22 +66,22 @@ $alpha-ceema-modal-image-text-color: #ffffff !default;
 
 /* 4. Timer Container - Enhanced Urgency */
 #afterSaleModal .timer-container.bg-dark {
-    background-color: $alpha-ceema-modal-timer-bg-color ; /* Modern Slate-900 */
-    border: 1px solid #{$alpha-ceema-modal-timer-border-color};
+    background-color: $modal-timer-bg-color ; /* Modern Slate-900 */
+    border: 1px solid #{$modal-timer-border-color};
     position: relative;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 #afterSaleModal #after-sale-offer-timer {
     font-family: 'Monaco', 'Consolas', monospace;
-    color: $alpha-ceema-modal-timer-counter-color; /* Bootstrap Yellow-400 */
+    color: $modal-timer-counter-color; /* Bootstrap Yellow-400 */
     letter-spacing: 0.1rem;
     font-variant-numeric: tabular-nums; /* Prevents text jumping while counting */
 }
 
 /* 5. Typography & Headings */
 #afterSaleModal h2.fw-bold {
-    color: $alpha-ceema-modal-heading-text-color;
+    color: $modal-heading-text-color;
     letter-spacing: -0.025em;
 }
 
@@ -92,10 +92,10 @@ $alpha-ceema-modal-image-text-color: #ffffff !default;
 
 /* 6. Buttons - Modern Bootstrap 5.3 elevation */
 #afterSaleModal .btn-primary {
-    --bs-btn-bg: #{$alpha-ceema-modal-btn-bg-color};
-    --bs-btn-border-color: #{$alpha-ceema-modal-btn-bg-color};
-    --bs-btn-hover-bg: #{$alpha-ceema-modal-btn-hover-color};
-    --bs-btn-color: #{$alpha-ceema-modal-btn-text-color};
+    --bs-btn-bg: #{$modal-btn-bg-color};
+    --bs-btn-border-color: #{$modal-btn-bg-color};
+    --bs-btn-hover-bg: #{$modal-btn-hover-color};
+    --bs-btn-color: #{$modal-btn-text-color};
     padding-top: 1rem;
     padding-bottom: 1rem;
     border-radius: 0.75rem;
@@ -104,8 +104,8 @@ $alpha-ceema-modal-image-text-color: #ffffff !default;
 
 #afterSaleModal .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 15px -3px #{$alpha-ceema-modal-btn-hover-shadow-color} ;
-    color: #{$alpha-ceema-modal-btn-text-color};
+    box-shadow: 0 10px 15px -3px #{$modal-btn-hover-shadow-color} ;
+    color: #{$modal-btn-text-color};
 }
 
 /* 7. Product List Spacing */
@@ -126,26 +126,26 @@ $alpha-ceema-modal-image-text-color: #ffffff !default;
 }
 
 #after-sale-offer-timer-heading {
-    color: $alpha-ceema-modal-timer-text-color ;
+    color: $modal-timer-text-color ;
     opacity: 0.9;
 }
 
 #afterSaleModal .badge.bg-success {
-    background-color: $alpha-ceema-modal-heading-badge-bg-color ;
-    color: $alpha-ceema-modal-heading-badge-text-color ;
+    background-color: $modal-heading-badge-bg-color ;
+    color: $modal-heading-badge-text-color ;
 }
 
 #afterSaleModal .col-md-5.bg-light {
-    background-color: $alpha-ceema-modal-image-column-bg ;
-    background: $alpha-ceema-modal-image-column-bg ;
+    background-color: $modal-image-column-bg ;
+    background: $modal-image-column-bg ;
 }
 
 #afterSaleModal .bg-dark.bg-opacity-50 {
-    background: $alpha-ceema-modal-image-text-bg-color ;
+    background: $modal-image-text-bg-color ;
 }
 
 #afterSaleModal p.m-0.small {
-    color: $alpha-ceema-modal-image-text-color ;
+    color: $modal-image-text-color ;
 }
 
 #afterSaleDiscountTable {

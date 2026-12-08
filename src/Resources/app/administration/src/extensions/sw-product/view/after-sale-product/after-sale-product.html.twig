@@ -1,254 +1,138 @@
-{% block alpha_ceema_after_sale_product_detail_base %}
-    <div class="alpha-ceema-after-sale-product-detail-base">
+{% block after_sale_product_detail_base %}
+    <div class="after-sale-product-detail-base">
         <template v-if="isLoading">
-            <sw-skeleton variant="detail-bold"/>
-            <sw-skeleton/>
+            <sw-skeleton variant="detail-bold" />
+            <sw-skeleton />
         </template>
         <template v-else>
-            {% block alpha_ceema_after_sale_product_detail_base_general_settings_card %}
+            {% block after_sale_product_detail_base_general_settings_card %}
                 <sw-card
-                    class="alpha-ceema-after-sale-product-detail-base__general-settings"
-                    position-identifier="alpha-ceema-after-sale-product-detail-base-general-settings"
+                    class="after-sale-product-detail-base__general-settings"
+                    position-identifier="after-sale-product-detail-base-general-settings"
                     :title="$tc('after-sale-products.detail.generalSettings.cardTitle')"
                 >
-                    {% block alpha_ceema_after_sale_product_detail_base_general_settings_form %}
+                    {% block after_sale_product_detail_base_general_settings_form %}
 
                         {% block after_sale_product_active %}
-                            <sw-inherit-wrapper
+                            <sw-switch-field
+                                id="active"
                                 v-model:value="active"
-                                class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                :has-parent="hasParentAfterSaleProduct"
-                                :inherited-value="getInheritedValue('active')"
-                            >
-                                <template #content="props">
-                                    <sw-switch-field
-                                        id="active"
-                                        :error="afterSaleProductActiveError"
-                                        :map-inheritance="props"
-                                        :help-text="$tc('after-sale-products.detail.generalSettings.afterSaleProductActiveHelpText')"
-                                        :label="$tc('after-sale-products.detail.generalSettings.afterSaleProductActive')"
-                                        :disabled="props.isInherited"
-                                        :value="props.currentValue"
-                                        @update:value="props.updateCurrentValue"
-                                        bordered
-                                    />
-                                </template>
-                            </sw-inherit-wrapper>
-                        {% endblock %} 
+                                :error="afterSaleProductActiveError"
+                                :help-text="$tc('after-sale-products.detail.generalSettings.afterSaleProductActiveHelpText')"
+                                :label="$tc('after-sale-products.detail.generalSettings.afterSaleProductActive')"
+                                bordered
+                            />
+                        {% endblock %}
 
                         <sw-container
                             columns="2fr 2fr"
-                            gap="0px 30px">
-
+                            gap="0px 30px"
+                        >
                             {% block after_sale_product_choose_promoted_product %}
-                                <sw-inherit-wrapper
-                                    v-model:value="promotedProductId"
-                                    class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                    :has-parent="hasParentAfterSaleProduct"
-                                    :inherited-value="getInheritedValue('promotedProductId')"
-                                    :label="$tc('after-sale-products.detail.generalSettings.promotedProductLabel')"
-                                    :help-text="$tc('after-sale-products.detail.generalSettings.promotedProductedHelpText')"
-                                >
-                                    <template #content="props">
-
-                                        <sw-entity-single-select
-                                            id="promotedProductId"
-                                            :error="afterSaleProductPromotedProductIdError"
-                                            :key="props.isInherited"
-                                            :value="props.currentValue"
-                                            entity="product"
-                                            :disabled="props.isInherited"
-                                            class="sw-select-product__select_manufacturer"
-                                            :placeholder="$tc('after-sale-products.detail.generalSettings.promotedProductPlaceholder')"
-                                            show-clearable-button
-                                            @update:value="props.updateCurrentValue"
-                                            bordered
-                                            :criteria="productSelectCriteria"
+                                
+                                    <template #result-item="{ item, index, searchTerm, isSelected, setValue }">
+                                        <sw-select-result
+                                            :selected="isSelected(item)"
+                                            v-bind="{ item, index }"
+                                            @item-select="setValue(item)"
                                         >
-                                            <template #result-item="{ item, index, labelProperty, searchTerm, highlightSearchTerm, isSelected, setValue, getKey }">
-                                                
-                                                <sw-select-result
-                                                    :selected="isSelected(item)"
-                                                    @item-select="setValue(item)"
-                                                    v-bind="{ item, index }"
-                                                >
-                                                    <span class="sw-select-result__result-item-text">
-                                                        <sw-highlight-text
-                                                            :text="item.translated?.name || item.name"
-                                                            :search-term="searchTerm"
-                                                        />
-                                                        
-                                                        <sw-product-variant-info
-                                                            v-if="item.variation"
-                                                            :variations="item.variation"
-                                                            class="sw-select-product__variant-info"
-                                                        />
-                                                    </span>
-                                                </sw-select-result>
-                                                
-                                            </template>
-                                        </sw-entity-single-select>
+                                            <span class="sw-select-result__result-item-text">
+                                                <sw-highlight-text
+                                                    :text="item.translated?.name || item.name"
+                                                    :search-term="searchTerm"
+                                                />
+
+                                                <sw-product-variant-info
+                                                    v-if="item.variation"
+                                                    :variations="item.variation"
+                                                    class="sw-select-product__variant-info"
+                                                />
+                                            </span>
+                                        </sw-select-result>
                                     </template>
-                                </sw-inherit-wrapper>
+                                
                             {% endblock %}
 
                             {% block after_sale_product_addition_to_cart %}
-                                <sw-inherit-wrapper
+                                <sw-switch-field
+                                    id="autoAddProductToCart"
                                     v-model:value="autoAddProductToCart"
-                                    class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                    :has-parent="hasParentAfterSaleProduct"
-                                    :inherited-value="getInheritedValue('autoAddProductToCart')"
-                                >
-                                    <template #content="props">
-                                        <sw-switch-field
-                                            id="autoAddProductToCart"
-                                            :error="afterSaleProductAutoAddProductToCartError"
-                                            :map-inheritance="props"
-                                            :help-text="$tc('after-sale-products.detail.generalSettings.autoAddProductToCartHelpText')"
-                                            :label="$tc('after-sale-products.detail.generalSettings.autoAddProductToCartLabel')"
-                                            :disabled="props.isInherited"
-                                            :value="props.currentValue"
-                                            @update:value="props.updateCurrentValue"
-                                            bordered
-                                        />
-                                    </template>
-                                </sw-inherit-wrapper>
+                                    :error="afterSaleProductAutoAddProductToCartError"
+                                    :help-text="$tc('after-sale-products.detail.generalSettings.autoAddProductToCartHelpText')"
+                                    :label="$tc('after-sale-products.detail.generalSettings.autoAddProductToCartLabel')"
+                                    bordered
+                                />
                             {% endblock %}
-
                         </sw-container>
 
                         {% block after_sale_product_discount_type %}
-                            <sw-inherit-wrapper
+                            <sw-single-select
+                                id="discountType"
                                 v-model:value="discountType"
-                                class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                :has-parent="hasParentAfterSaleProduct"
-                                :inherited-value="getInheritedValue('discountType')"
-                                :label="$tc('after-sale-products.detail.generalSettings.discountTypeLabel')"
-                                :help-text="$tc('after-sale-products.detail.generalSettings.discountTypeHelpText')"
-                            >
-                                <template #content="props">
-                                    <sw-single-select 
-                                        id="discountType"
-                                        :error="afterSaleProductDiscountTypeError"
-                                        :value="props.currentValue"
-                                        @update:value="props.updateCurrentValue"
-                                        :disabled="props.isInherited"
-                                        :options="discount"
-                                        label-property="name"
-                                        value-property="id"
-                                        show-clearable-button
-                                        bordered
-                                    />
-                                </template>
-                            </sw-inherit-wrapper>
+                                :error="afterSaleProductDiscountTypeError"
+                                :options="discount"
+                                label-property="name"
+                                value-property="id"
+                                show-clearable-button
+                                bordered
+                            />
                         {% endblock %}
-
 
                         <sw-container
                             columns="2fr 2fr"
-                            gap="0px 30px">
-
+                            gap="0px 30px"
+                        >
                             {% block after_sale_product_percentage_discount %}
-                                <sw-inherit-wrapper
+                                <sw-number-field
+                                    id="percentageDiscount"
                                     v-model:value="percentageDiscount"
-                                    class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                    :has-parent="hasParentAfterSaleProduct"
-                                    :inherited-value="getInheritedValue('percentageDiscount')"
+                                    :error="afterSaleProductPercentageDiscountError"
+                                    number-type="int"
+                                    :step="null"
+                                    :min="0"
+                                    :max="100"
+                                    :digits="2"
+                                    :fill-digits="false"
+                                    :allow-empty="true"
+                                    :help-text="$tc('after-sale-products.detail.generalSettings.percentageDiscountHelpText')"
+                                    :label="$tc('after-sale-products.detail.generalSettings.percentageDiscountLabel')"
+                                    bordered
                                 >
-                                    <template #content="props">
-
-                                        <sw-number-field 
-                                            id="percentageDiscount"
-                                            :error="afterSaleProductPercentageDiscountError"
-                                            :map-inheritance="props"
-                                            number-type="int" 
-                                            :step="null" 
-                                            :min="0" 
-                                            :max="100"
-                                            :digits="2" 
-                                            :fill-digits="false" 
-                                            :allow-empty="true"
-                                            :help-text="$tc('after-sale-products.detail.generalSettings.percentageDiscountHelpText')"
-                                            :label="$tc('after-sale-products.detail.generalSettings.percentageDiscountLabel')"
-                                            :disabled="props.isInherited"
-                                            :value="props.currentValue"
-                                            @update:value="props.updateCurrentValue"
-                                            bordered 
-                                        >
-                                            <template #suffix>
-                                                %
-                                            </template>
-                                        </sw-number-field> 
-
+                                    <template #suffix>
+                                        %
                                     </template>
-                                </sw-inherit-wrapper>
+                                </sw-number-field>
                             {% endblock %}
 
                             {% block after_sale_product_add_discount_to_cart %}
-                                <sw-inherit-wrapper
+                                <sw-switch-field
+                                    id="autoAddDiscountToCart"
                                     v-model:value="autoAddDiscountToCart"
-                                    class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                    :has-parent="hasParentAfterSaleProduct"
-                                    :inherited-value="getInheritedValue('autoAddDiscountToCart')"
-                                >
-                                    <template #content="props">
-                                        <sw-switch-field
-                                            id="autoAddDiscountToCart"
-                                            :error="afterSaleProductAutoAddDiscountToCartError"
-                                            :map-inheritance="props"
-                                            :help-text="$tc('after-sale-products.detail.generalSettings.autoAddDiscountToCartHelpText')"
-                                            :label="$tc('after-sale-products.detail.generalSettings.autoAddDiscountToCartLabel')"
-                                            :disabled="props.isInherited"
-                                            :value="props.currentValue"
-                                            @update:value="props.updateCurrentValue"
-                                            bordered
-                                        />
-                                    </template>
-                                </sw-inherit-wrapper>
+                                    :error="afterSaleProductAutoAddDiscountToCartError"
+                                    :help-text="$tc('after-sale-products.detail.generalSettings.autoAddDiscountToCartHelpText')"
+                                    :label="$tc('after-sale-products.detail.generalSettings.autoAddDiscountToCartLabel')"
+                                    bordered
+                                />
                             {% endblock %}
-
                         </sw-container>
 
                         {% block after_sale_product_discount_expiration %}
-                            <sw-inherit-wrapper
+                            <sw-number-field
+                                id="discountExpiration"
                                 v-model:value="discountExpiration"
-                                class="alpha-ceema-after-sale-product-general-settings-form__inheritance-active"
-                                :has-parent="hasParentAfterSaleProduct"
-                                :inherited-value="getInheritedValue('discountExpiration')"
-                            >
-                                <template #content="props">
-                                    
-                                    <sw-number-field 
-                                        id="discountExpiration"
-                                        :error="afterSaleProductDiscountExpirationError"
-                                        :map-inheritance="props"
-                                        number-type="int" 
-                                        :step="null" 
-                                        :min="10" 
-                                        :max="null" 
-                                        :digits="2" 
-                                        :fill-digits="false" 
-                                        :allow-empty="true"
-                                        :help-text="$tc('after-sale-products.detail.generalSettings.discountExpirationHelpText')"
-                                        :label="$tc('after-sale-products.detail.generalSettings.discountExpirationLabel')"
-                                        :disabled="props.isInherited"
-                                        :value="props.currentValue"
-                                        @update:value="props.updateCurrentValue"
-                                        bordered 
-                                    >
-                                        <template #suffix>
-                                            {{ $tc('after-sale-products.detail.generalSettings.minuteLabel') }}
-                                        </template>
-                                    </sw-number-field> 
-
-                                </template>
-                            </sw-inherit-wrapper>
-                        {% endblock %} 
+                                :error="afterSaleProductDiscountExpirationError"
+                                number-type="int"
+                                :min="0"
+                                :allow-empty="true"
+                                :help-text="$tc('after-sale-products.detail.generalSettings.discountExpirationHelpText')"
+                                :label="$tc('after-sale-products.detail.generalSettings.discountExpirationLabel')"
+                                bordered
+                            />
+                        {% endblock %}
 
                     {% endblock %}
                 </sw-card>
             {% endblock %}
-
         </template>
     </div>
 {% endblock %}
